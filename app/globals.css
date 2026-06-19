@@ -1,26 +1,243 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/* ==========================================================================
+   Sâdhak.Holistic — design tokens (see CLAUDE.md §3 — source of truth)
+   ========================================================================== */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Color — raw palette. Warm always: never pure white, never neutral gray. */
+  --crudo: #f5efe0;
+  --arena: #e8d5b0;
+  --arena-medio: #d4b483;
+  --highlight: #c8845a;
+  --terracota: #b5603a;
+  --naranja: #d9622b;
+  --naranja-hover: #b84a18;
+  --tinta: #3d2c1f;
+  --tinta-suave: #6b5644;
+  --tinta-tenue: #9a8870;
+  --blanco-calido: #fbf7ef;
+  --terracota-08: #ebdcd4;
+  --terracota-15: #ead4c6;
+
+  /* Color — semantic aliases */
+  --surface-page: var(--crudo);
+  --surface-alt: var(--arena);
+  --surface-card: var(--blanco-calido);
+  --surface-sunken: var(--terracota-08);
+  --surface-inverse: var(--terracota);
+
+  --text-heading: var(--terracota);
+  --text-body: var(--tinta);
+  --text-muted: var(--tinta-suave);
+  --text-faint: var(--tinta-tenue);
+  --text-on-accent: var(--crudo);
+  --text-on-dark: var(--blanco-calido);
+
+  --border: var(--arena-medio);
+  --border-soft: #e0cfa8;
+  --border-strong: var(--highlight);
+
+  --accent: var(--naranja);
+  --accent-hover: var(--naranja-hover);
+  --accent-soft: var(--highlight);
+  --link: var(--terracota);
+  --link-hover: var(--naranja-hover);
+
+  --focus-ring: color-mix(in srgb, var(--naranja) 55%, transparent);
+
+  /* Layout rhythm */
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section-py: clamp(3.5rem, 8vw, 8rem);
+  --content-max: 1280px;
+  --prose-max: 720px;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.33, 0, 0.2, 1);
+  --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
 }
+
+/* ==========================================================================
+   Tailwind theme — wire tokens above into utility classes
+   (bg-terracota, text-heading, bg-surface-sunken, shadow-accent, rounded-pill, …)
+   ========================================================================== */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Fonts */
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-lora), ui-serif, Georgia, serif;
+
+  /* Type scale (rem) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --text-4xl: 4rem;
+
+  /* Letter spacing */
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.18em;
+
+  /* Line height */
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.8;
+
+  /* Radii — nothing sharp-cornered */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  /* Shadows — warm brown, never gray */
+  --shadow-xs: 0 1px 2px rgba(61, 44, 31, 0.06);
+  --shadow-sm: 0 2px 8px rgba(61, 44, 31, 0.07);
+  --shadow-md: 0 8px 24px rgba(61, 44, 31, 0.09);
+  --shadow-lg: 0 18px 48px rgba(61, 44, 31, 0.12);
+  --shadow-accent: 0 10px 28px rgba(217, 98, 43, 0.28);
+
+  /* Easing / duration (mirrored in lib/gsap.ts for JS-driven animation) */
+  --ease-soft: cubic-bezier(0.33, 0, 0.2, 1);
+  --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+
+  /* Colors — raw palette */
+  --color-crudo: var(--crudo);
+  --color-arena: var(--arena);
+  --color-arena-medio: var(--arena-medio);
+  --color-highlight: var(--highlight);
+  --color-terracota: var(--terracota);
+  --color-naranja: var(--naranja);
+  --color-naranja-hover: var(--naranja-hover);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-tinta-tenue: var(--tinta-tenue);
+  --color-blanco-calido: var(--blanco-calido);
+  --color-terracota-08: var(--terracota-08);
+  --color-terracota-15: var(--terracota-15);
+
+  /* Colors — semantic aliases */
+  --color-surface-page: var(--surface-page);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-card: var(--surface-card);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-inverse: var(--surface-inverse);
+
+  --color-heading: var(--text-heading);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-on-accent: var(--text-on-accent);
+  --color-on-dark: var(--text-on-dark);
+
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ==========================================================================
+   Base layer
+   ========================================================================== */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--surface-page);
+    color: var(--text-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+    line-height: var(--leading-tight);
+    color: var(--text-heading);
+  }
+
+  ::selection {
+    background: var(--terracota-15);
+    color: var(--tinta);
+  }
+
+  /* Visible, warm focus state — replaces the default outline, never removes it. */
+  :focus-visible {
+    outline: none;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+    border-color: var(--border-strong);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   Semantic utility classes (don't map cleanly to a single Tailwind utility)
+   ========================================================================== */
+
+.eyebrow {
+  font-family: var(--font-poppins);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.lema {
+  font-family: var(--font-lora);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--text-heading);
+  letter-spacing: -0.01em;
+}
+
+/* .lema keeps its color on the page's usual warm-cream surfaces. On an inverse
+   (dark terracota) surface like the footer, only the color needs to flip —
+   everything else about the typographic moment stays the same. */
+.lema--inverse {
+  color: var(--text-on-dark);
+}
+
+/* Layout rhythm helpers — keep section gutters/vertical breathing room consistent. */
+.container-page {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.prose-narrow {
+  max-width: var(--prose-max);
+}
+
+.section-padding {
+  padding-block: var(--section-py);
 }
