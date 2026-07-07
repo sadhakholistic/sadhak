@@ -166,7 +166,7 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <TrustBar />
+      {/*<TrustBar />*/}
     </section>
   );
 }

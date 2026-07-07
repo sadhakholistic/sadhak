@@ -9,7 +9,7 @@
   --crudo: #f5efe0;
   --arena: #e8d5b0;
   --arena-medio: #d4b483;
-  --highlight: #c8845a;
+  --highlight: #d8ac91;
   --terracota: #b5603a;
   --naranja: #d9622b;
   --naranja-hover: #b84a18;
@@ -50,7 +50,7 @@
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --section-py: clamp(3.5rem, 8vw, 8rem);
   --content-max: 1280px;
-  --prose-max: 720px;
+  --prose-max: 920px;
 
   /* Motion */
   --ease-soft: cubic-bezier(0.33, 0, 0.2, 1);

@@ -39,9 +39,7 @@ export function Footer() {
           unoptimized
           className="size-15"
         />
-        <p className="lema lema--inverse text-lg">
-          — Al servicio del Bien Mayor —
-        </p>
+        <p className="lema lema--inverse text-lg">Al servicio del Bien Mayor</p>
         <p className="text-sm text-on-dark/80">
           Yoga · Meditación · Bienestar integral · En vivo & Online
         </p>

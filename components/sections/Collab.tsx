@@ -58,7 +58,7 @@ export function Collab() {
         <div className="mb-10 text-center md:mb-14" data-reveal-text>
           <SectionHeading
             eyebrow="Compromiso"
-            title="Una comunidad que trasciende"
+            title="Somos una comunidad que trasciende"
           />
         </div>
 
