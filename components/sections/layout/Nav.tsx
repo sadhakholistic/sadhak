@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { buttonClassName } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { IconClose, IconMenu } from '@/components/ui/icons';
@@ -16,6 +17,11 @@ const NAV_LINKS = [
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  // The section anchors only exist on the homepage — from any other route
+  // (e.g. /privacy) prefix them with "/" so the browser navigates home
+  // first, then jumps to the section, instead of rewriting the current URL's hash.
+  const pathname = usePathname();
+  const toHref = (hash: string) => (pathname === '/' ? hash : `/${hash}`);
 
   // Lock background scroll while the mobile drawer is open, and let Escape close it.
   useEffect(() => {
@@ -40,7 +46,7 @@ export function Nav() {
       <header className="sticky top-0 z-50 border-b border-border-soft bg-surface-page/90 backdrop-blur-sm">
         <nav className="container-page flex h-20 items-center justify-between">
           <a
-            href="#inicio"
+            href={toHref('#inicio')}
             className="flex items-center gap-2.5"
             onClick={() => setOpen(false)}
           >
@@ -62,8 +68,8 @@ export function Nav() {
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
-                className="rounded-pill px-4 py-2 text-sm text-body transition-all duration-base ease-soft hover:bg-terracota-08 hover:text-heading"
+                href={toHref(link.href)}
+                className="rounded-pill px-4 py-2 text-sm text-muted transition-all duration-base ease-soft hover:bg-terracota-08 hover:text-heading"
               >
                 {link.label}
               </a>
@@ -71,7 +77,7 @@ export function Nav() {
           </div>
 
           <div className="hidden md:block">
-            <a href="#contacto" className={buttonClassName('primary', 'sm')}>
+            <a href={toHref('#contacto')} className={buttonClassName('primary', 'sm')}>
               Escribime
             </a>
           </div>
@@ -84,7 +90,7 @@ export function Nav() {
             className="md:hidden"
             onClick={() => setOpen((value) => !value)}
           >
-            <span className="block size-5">
+            <span className="block size-7 md:size-5">
               {open ? <IconClose /> : <IconMenu />}
             </span>
           </IconButton>
@@ -117,15 +123,15 @@ export function Nav() {
         {NAV_LINKS.map((link) => (
           <a
             key={link.href}
-            href={link.href}
+            href={toHref(link.href)}
             onClick={() => setOpen(false)}
-            className="rounded-md px-4 py-3 text-md text-body transition-all duration-base ease-soft hover:bg-terracota-08 hover:text-heading"
+            className="rounded-md px-4 py-3 text-md text-muted transition-all duration-base ease-soft hover:bg-terracota-08 hover:text-heading"
           >
             {link.label}
           </a>
         ))}
         <a
-          href="#contacto"
+          href={toHref('#contacto')}
           onClick={() => setOpen(false)}
           className={cn(buttonClassName('primary', 'md'), 'mt-4')}
         >

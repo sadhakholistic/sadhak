@@ -126,7 +126,16 @@ export function Collab() {
               >
                 <p className="eyebrow mb-3">Colaboración solidaria</p>
                 <h3 className="text-lg leading-snug font-heading text-heading md:text-xl">
-                  Colaboramos con una ONG en Kenya.
+                  Colaboramos con una{' '}
+                  <a
+                    href="https://www.instagram.com/children_of_kenya?igsh=MXhlNmdqM2F4MmIyYw%3D%3D"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-border-strong underline-offset-4 transition-colors duration-base ease-soft hover:text-accent"
+                  >
+                    ONG en Kenya
+                  </a>
+                  .
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-body">
                   El yoga como práctica que trasciende fronteras.

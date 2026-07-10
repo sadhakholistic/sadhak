@@ -11,7 +11,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-pill font-heading font-medium transition-all duration-base ease-soft active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-pill font-heading font-medium transition-all duration-base ease-soft cursor-pointer active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-accent text-on-accent shadow-accent hover:bg-accent-hover",

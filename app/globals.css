@@ -48,7 +48,6 @@
 
   /* Layout rhythm */
   --gutter: clamp(1.25rem, 5vw, 4rem);
-  --section-py: clamp(3.5rem, 8vw, 8rem);
   --content-max: 1280px;
   --prose-max: 920px;
 
@@ -236,8 +235,4 @@
 
 .prose-narrow {
   max-width: var(--prose-max);
-}
-
-.section-padding {
-  padding-block: var(--section-py);
 }

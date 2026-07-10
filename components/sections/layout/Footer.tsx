@@ -62,8 +62,14 @@ export function Footer() {
         </div>
 
         <p className="mt-6 w-full border-t border-on-dark/15 pt-6 text-xs text-on-dark/70">
-          © 2026 Sâdhak.Holistic · Hecho con amor desde la vida real · Diseño y
-          desarrollo por{' '}
+          © 2026 Sâdhak.Holistic ·{' '}
+          <a
+            href="/privacy"
+            className="hover:text-on-dark transition-colors duration-base"
+          >
+            Política de Privacidad
+          </a>{' '}
+          · Hecho con amor desde la vida real · Diseño y desarrollo por{' '}
           <a
             href="https://www.andreamg.dev/"
             target="_blank"

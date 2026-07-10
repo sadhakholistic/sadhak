@@ -35,7 +35,7 @@ export function Welcome() {
       ref={sectionRef}
       className="bg-surface-card relative overflow-hidden"
     >
-      <div className="container-page">
+      <div className="container-page py-15">
         {/* Mobile: both portraits side by side above text */}
         <div className="mb-8 flex gap-3 md:hidden" data-reveal>
           <div className="relative aspect-3/4 flex-1 overflow-hidden rounded-lg">
@@ -61,7 +61,7 @@ export function Welcome() {
         </div>
 
         {/* Desktop: staggered 3-column — left image high, right image low */}
-        <div className="grid gap-10 md:grid-cols-[1fr_2fr_1fr] md:items-start md:pb-12 md:pt-10">
+        <div className="grid gap-10 md:grid-cols-[1fr_2fr_1fr] md:items-start ">
           {/* Left image — anchored to grid top (visually highest) */}
           <div
             className="relative hidden aspect-3/4 overflow-hidden rounded-lg md:block"

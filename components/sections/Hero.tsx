@@ -6,7 +6,6 @@ import { useGSAP } from '@gsap/react';
 import { gsap, DURATION, EASE, prefersReducedMotion } from '@/lib/gsap';
 import { buttonClassName } from '@/components/ui/Button';
 import { cn } from '@/lib/cn';
-import { TrustBar } from './TrustBar';
 
 export function Hero() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -95,8 +94,8 @@ export function Hero() {
       className="relative overflow-hidden bg-surface-page"
     >
       <div
-        className="container-page grid items-center gap-6 py-15 
-     md:grid-cols-[3fr_2fr] 
+        className="container-page grid items-center gap-6 py-10
+     md:py-15 md:grid-cols-[3fr_2fr]
      lg:grid-cols-[8fr_5fr]"
       >
         {/* ── Left column: eyebrow → headline → tagline → CTA ── */}

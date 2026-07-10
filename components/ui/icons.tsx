@@ -32,6 +32,20 @@ export function IconClose(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/** Plus mark — rotates 45° in place to read as a close (×) icon on expand. */
+export function IconPlus(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className="h-full w-full" {...props}>
+      <path
+        d="M12 5v14M5 12h14"
+        stroke="currentColor"
+        strokeWidth={1.75}
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export function IconInstagram(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className="h-full w-full" {...props}>

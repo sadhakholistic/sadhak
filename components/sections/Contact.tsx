@@ -90,8 +90,9 @@ export function Contact() {
             ¿Quieres practicar?
           </h2>
           <p className="mt-4 max-w-md text-md leading-relaxed text-body">
-            Escríbeme, con amor te acompaño. Contame qué buscás y armamos juntas
-            el camino que mejor te haga sentir.
+            Puedes llenar el formulario o escribirme por mensaje directo, con
+            amor te acompaño. Cuentame qué buscás y armamos juntas/juntos el
+            camino que mejor te haga sentir.
           </p>
 
           <ul className="mt-8 flex flex-col gap-5">
@@ -166,8 +167,13 @@ export function Contact() {
                   Enviar mensaje
                 </Button>
                 <p className="text-xs text-faint">
-                  Al enviar este formulario aceptas nuestra Política de
-                  Privacidad
+                  Al enviar este formulario aceptas nuestra{' '}
+                  <a
+                    href="/privacy"
+                    className="hover:text-heading transition-colors duration-base"
+                  >
+                    Política de Privacidad
+                  </a>
                 </p>
               </form>
             )}
