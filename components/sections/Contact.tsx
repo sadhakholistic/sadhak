@@ -83,7 +83,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contacto" ref={sectionRef} className="bg-surface-page">
+    <section id="contacto" ref={sectionRef} className="bg-surface-card">
       <div className="container-page py-15 grid gap-14 md:grid-cols-2">
         <div data-reveal>
           <h2 className="text-2xl leading-tight font-heading text-heading md:text-3xl">

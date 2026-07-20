@@ -6,6 +6,7 @@ import { Services } from '@/components/sections/Services';
 import { Collab } from '@/components/sections/Collab';
 import { Contact } from '@/components/sections/Contact';
 import { Footer } from '@/components/sections/layout/Footer';
+import { Reviews } from '@/components/sections/Reviews';
 import { CallToAction } from '@/components/sections/CallToAction';
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
         <CallToAction />
         <Services />
         <Collab />
+        <Reviews />
         <Contact />
       </main>
       <Footer />
