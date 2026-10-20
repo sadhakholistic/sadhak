@@ -34,8 +34,8 @@ export function Services() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-0 lg:min-w-0 lg:flex-1 lg:grid-cols-3 lg:gap-5">
             <ClassCard
               image={{
-                src: '/images/welcome/4.jpg',
-                alt: 'Stefi practicando yoga al atardecer, brazos en alto',
+                src: '/images/services/vivo.jpg',
+                alt: 'Foto clases en vivo',
               }}
               title="Clases"
               category="En vivo"
@@ -52,8 +52,8 @@ export function Services() {
             />
             <ClassCard
               image={{
-                src: '/images/services/1.jpg',
-                alt: 'Stefi practicando yoga al atardecer, brazos abiertos',
+                src: '/images/services/grabadas.jpg',
+                alt: 'Foto clases grabadas',
               }}
               title="Clases"
               category="Grabadas"
@@ -67,8 +67,8 @@ export function Services() {
             />
             <ClassCard
               image={{
-                src: '/images/welcome/3.jpg',
-                alt: 'Retrato cercano de Stefi sonriendo',
+                src: '/images/services/personal.jpg',
+                alt: 'Foto clases personalizadas',
               }}
               title="Clase 1 a 1"
               category="Personalizada"

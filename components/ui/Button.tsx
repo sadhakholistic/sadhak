@@ -1,14 +1,7 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export type ButtonVariant = "primary" | "secondary" | "soft" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";
-
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  children: ReactNode;
-}
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-pill font-heading font-medium transition-all duration-base ease-soft cursor-pointer active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed";
@@ -36,18 +29,4 @@ export function buttonClassName(
   className?: string
 ) {
   return cn(base, variants[variant], sizes[size], className);
-}
-
-export function Button({
-  variant = "primary",
-  size = "md",
-  className,
-  children,
-  ...props
-}: ButtonProps) {
-  return (
-    <button className={buttonClassName(variant, size, className)} {...props}>
-      {children}
-    </button>
-  );
 }

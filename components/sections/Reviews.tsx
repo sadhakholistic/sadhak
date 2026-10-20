@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
 import { useScrollReveal } from '@/components/animations/useScrollReveal';
@@ -93,6 +93,11 @@ const REVIEWS: Review[] = [
       'Gracias por todo el cariño y amor que entregas en cada clase, por las charlas, las reflexiones, la inspiración y motivación.',
     author: 'Nia (Chile)',
   },
+  {
+    quote:
+      'Stefi is a fantastic yoga teacher. She has very good knowledge about yoga and has developed her own style of practice. Her focus is on helping people relax. Her explanation of the yoga philosophy before the session is enriching and overall I find my time with her in the class worthwhile. I wish her all the very best.',
+    author: 'Gokula (Melbourne)',
+  },
 ];
 
 /** Track travel, in px/second — slow and continuous, per the brand's "gentle light" motion brief. */
@@ -100,6 +105,12 @@ const MARQUEE_SPEED = 34;
 
 /** Reviews longer than this get collapsed behind a "Leer más" toggle. */
 const WORD_LIMIT = 30;
+
+function subscribeReducedMotion(onChange: () => void) {
+  const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
 
 function truncateWords(text: string, limit: number) {
   const words = text.trim().split(/\s+/);
@@ -136,13 +147,15 @@ export function Reviews() {
   const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  // Server renders the animated version (false); the client swaps in the
+  // real preference after hydration and tracks it if the OS setting changes.
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    prefersReducedMotion,
+    () => false,
+  );
 
   useScrollReveal(sectionRef, { selector: '[data-reveal-text]' });
-
-  useEffect(() => {
-    setReducedMotion(prefersReducedMotion());
-  }, []);
 
   // Endless marquee: the card list is duplicated (see `cards` below), and the
   // track travels exactly one set's width before looping — seamless, since

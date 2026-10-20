@@ -20,9 +20,26 @@ const lora = Lora({
 const description =
   'Yoga real, para personas reales que buscan conocerse más y acercarse a Dios a través de esta práctica de autoconocimiento. Clases en vivo, grabadas y personalizadas con Stefi, online desde donde estés.';
 
+const title = 'Sâdhak.Holistic — Yoga, meditación y bienestar integral';
+
+// Production URL: set NEXT_PUBLIC_SITE_URL (e.g. https://sadhakholistic.com).
+// On Vercel it falls back to the project's production domain automatically.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:3000');
+
 export const metadata: Metadata = {
-  title: 'Sâdhak.Holistic — Yoga, meditación y bienestar integral',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: title,
+    template: '%s — Sâdhak.Holistic',
+  },
   description,
+  alternates: {
+    canonical: '/',
+  },
   keywords: [
     'yoga online',
     'meditación',
@@ -34,18 +51,26 @@ export const metadata: Metadata = {
     'Stefi yoga',
   ],
   openGraph: {
-    title: 'Sâdhak.Holistic — Yoga, meditación y bienestar integral',
+    title,
     description,
-    locale: 'es',
+    url: '/',
+    siteName: 'Sâdhak.Holistic',
+    locale: 'es_AR',
     images: [
       {
-        url: '/images/hero/hero.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Sâdhak.Holistic — Yoga, meditación y bienestar integral',
+        url: '/images/image-metadata.jpg',
+        width: 1035,
+        height: 845,
+        alt: title,
       },
     ],
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: ['/images/image-metadata.jpg'],
   },
 };
 

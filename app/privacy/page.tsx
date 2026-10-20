@@ -3,9 +3,12 @@ import { Nav } from '@/components/sections/layout/Nav';
 import { Footer } from '@/components/sections/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'Política de Privacidad — Sâdhak.Holistic',
+  title: 'Política de Privacidad',
   description:
-    'Cómo Sâdhak.Holistic recolecta, usa y protege la información que compartís a través del formulario de contacto.',
+    'Cómo Sâdhak.Holistic usa y protege la información que compartís cuando nos escribís por WhatsApp, email o Instagram.',
+  alternates: {
+    canonical: '/privacy',
+  },
 };
 
 const CONTACT_EMAIL = 'sadhak.holistic@gmail.com';
@@ -26,7 +29,7 @@ export default function PrivacyPage() {
                 Política de Privacidad
               </h1>
               <p className="mt-3 text-sm text-faint">
-                Última actualización: 9 de julio de 2026
+                Última actualización: 20 de octubre de 2026
               </p>
 
               <p className="mt-8 text-md leading-relaxed text-body">
@@ -40,23 +43,28 @@ export default function PrivacyPage() {
                 Qué información recolectamos
               </h2>
               <p className="mt-4 text-md leading-relaxed text-body">
-                A través de nuestro formulario de contacto, solo te pedimos tu
-                nombre y tu correo electrónico. Usamos esta información
-                únicamente para responder tu consulta sobre nuestras clases de
-                yoga, meditación y bienestar integral. Ya sean clases en vivo,
-                grabadas o individuales.
+                Este sitio no tiene formularios ni te pide datos personales. Si
+                querés contactarnos, lo hacés directamente por WhatsApp, email
+                o Instagram a través de los enlaces de la página.
               </p>
               <p className="mt-4 text-md leading-relaxed text-body">
-                No recolectamos ningún otro dato personal a través de este
-                sitio. No usamos cookies de seguimiento ni herramientas de
-                análisis que identifiquen tu navegación de forma personal.
+                Cuando nos escribís, recibimos la información que vos misma
+                elegís compartir: tu nombre, tu número de teléfono o tu correo
+                electrónico, y el contenido de tu mensaje. Usamos esta
+                información únicamente para responder tu consulta sobre
+                nuestras clases de yoga, meditación y bienestar integral. Ya
+                sean clases en vivo, grabadas o individuales.
+              </p>
+              <p className="mt-4 text-md leading-relaxed text-body">
+                No usamos cookies de seguimiento ni herramientas de análisis
+                que identifiquen tu navegación de forma personal.
               </p>
 
               <h2 className="mt-10 text-xl leading-tight font-heading text-heading">
                 Cómo usamos tu información
               </h2>
               <p className="mt-4 text-md leading-relaxed text-body">
-                Tu nombre y correo se utilizan exclusivamente para:
+                Tus datos de contacto se utilizan exclusivamente para:
               </p>
               <ul className="mt-4 flex flex-col gap-2 pl-5 text-md leading-relaxed text-body marker:text-accent">
                 <li className="list-disc">
@@ -72,37 +80,55 @@ export default function PrivacyPage() {
               </p>
 
               <h2 className="mt-10 text-xl leading-tight font-heading text-heading">
-                Cómo se envía tu información
+                Servicios de terceros
               </h2>
               <p className="mt-4 text-md leading-relaxed text-body">
-                Cuando envías el formulario de contacto, tu nombre y correo se
-                envían de forma segura a través de Resend, un servicio de envío
-                de correo electrónico que utilizamos para recibir tu mensaje.
-                Resend actúa únicamente como intermediario técnico para que tu
-                consulta nos llegue, no almacenamos tu información en bases de
-                datos propias ni la usamos para ningún otro fin.
+                Los enlaces de contacto te llevan a WhatsApp, a tu aplicación
+                de correo o a Instagram. Tus mensajes viajan a través de esos
+                servicios, que tienen sus propias políticas de privacidad. Este
+                sitio no recibe ni almacena ninguna información en el camino, y
+                nosotros no guardamos tus datos en bases de datos propias.
               </p>
               <p className="mt-4 text-md leading-relaxed text-body">
-                Podés consultar la política de privacidad de Resend en{' '}
+                Podés consultar cómo cada servicio procesa tus datos en sus
+                políticas:{' '}
                 <a
-                  href="https://resend.com/legal/privacy-policy"
+                  href="https://www.whatsapp.com/legal/privacy-policy"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={linkClassName}
                 >
-                  resend.com/legal/privacy-policy
+                  WhatsApp
+                </a>
+                ,{' '}
+                <a
+                  href="https://policies.google.com/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClassName}
+                >
+                  Google (Gmail)
                 </a>{' '}
-                para más información sobre cómo procesan los datos que
-                transmiten en nuestro nombre.
+                e{' '}
+                <a
+                  href="https://privacycenter.instagram.com/policy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClassName}
+                >
+                  Instagram
+                </a>
+                .
               </p>
 
               <h2 className="mt-10 text-xl leading-tight font-heading text-heading">
                 Cuánto tiempo conservamos tu información
               </h2>
               <p className="mt-4 text-md leading-relaxed text-body">
-                Conservamos tu nombre y correo solo el tiempo necesario para
-                responder tu consulta. No mantenemos una base de datos de
-                contactos ni utilizamos esta información para campañas de email
+                Tus mensajes quedan en nuestras conversaciones de WhatsApp,
+                correo o Instagram solo el tiempo necesario para responderte y
+                acompañarte en las clases. No mantenemos una base de datos de
+                contactos ni utilizamos esta información para campañas de
                 marketing sin tu consentimiento explícito.
               </p>
 
@@ -110,8 +136,8 @@ export default function PrivacyPage() {
                 Tus derechos
               </h2>
               <p className="mt-4 text-md leading-relaxed text-body">
-                Puedes pedirnos en cualquier momento que eliminemos tu
-                información de nuestros registros de correo, simplemente
+                Podés pedirnos en cualquier momento que eliminemos tu
+                información y nuestras conversaciones, simplemente
                 escribiéndonos a{' '}
                 <a href={`mailto:${CONTACT_EMAIL}`} className={linkClassName}>
                   {CONTACT_EMAIL}

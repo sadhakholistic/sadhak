@@ -58,6 +58,7 @@ export function Nav() {
               alt="Sâdhak.Holistic"
               width={32}
               height={32}
+              loading="eager"
               unoptimized
               className="h-12 w-12"
             />

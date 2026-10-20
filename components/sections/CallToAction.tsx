@@ -32,7 +32,7 @@ export function CallToAction() {
             className={cn(buttonClassName('soft', 'md'), 'mt-7')}
             data-reveal
           >
-            Descubre cómo empezar
+            Descubrí cómo empezar
           </a>
         </div>
       </div>

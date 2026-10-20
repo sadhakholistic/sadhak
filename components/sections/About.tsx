@@ -34,7 +34,6 @@ export function About() {
       <div className="container-page py-15 grid items-center gap-14 md:grid-cols-2">
         <div className="relative" data-reveal>
           <div className="relative aspect-4/5 overflow-hidden rounded-xl shadow-md">
-            {/* TODO: swap for Stefi's real photo */}
             <Image
               src="/images/about/1.jpg"
               alt="Stefi practicando yoga al aire libre, en un momento de quietud"
@@ -43,8 +42,6 @@ export function About() {
               className="object-cover"
             />
           </div>
-
-          {/* Signature decorative detail: rotating circular text, purely ambient — skip it for screen readers. */}
         </div>
 
         <div data-reveal>
