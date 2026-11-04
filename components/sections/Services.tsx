@@ -42,7 +42,10 @@ export function Services() {
               description="Practicá en grupo, en tiempo real, por Google Meet."
               details={[
                 { label: 'Días', value: 'Miércoles' },
-                { label: 'Horario', value: '6 - 7pm' },
+                {
+                  label: 'Horario',
+                  value: '8am España & 6pm Melbourne',
+                },
                 {
                   label: 'Plataforma',
                   value: 'Google Meet',

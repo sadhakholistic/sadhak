@@ -17,7 +17,7 @@ const CONTACT_ITEMS = [
     icon: IconWhatsApp,
     label: 'WhatsApp',
     value: 'Mensaje directo',
-    href: 'https://wa.me/61466065218',
+    href: 'https://wa.me/34613907907',
     target: '_blank',
     rel: 'noopener noreferrer',
   },

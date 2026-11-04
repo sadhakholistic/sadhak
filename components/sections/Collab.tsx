@@ -138,7 +138,7 @@ export function Collab() {
                   .
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-body">
-                  El yoga como práctica que trasciende fronteras.
+                  El yoga como servicio que trasciende fronteras.
                 </p>
               </div>
             </div>

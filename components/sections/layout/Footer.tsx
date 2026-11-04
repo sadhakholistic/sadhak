@@ -31,11 +31,14 @@ export function Footer() {
       <div className="container-page flex flex-col items-center gap-6 py-10 text-center">
         {/* unoptimized: see the comment on the nav logo in Nav.tsx — Next's re-encode of
             this thin-line mark renders as a solid block in Chromium otherwise. */}
+        {/* eager: same file as the nav logo, so it's already downloaded — and Next's
+            LCP check looks images up by src, so a lazy copy here re-triggers the warning. */}
         <Image
-          src="/images/logo-crudo.png"
+          src="/images/logo-mark.png"
           alt="Sâdhak.Holistic"
           width={48}
           height={48}
+          loading="eager"
           unoptimized
           className="size-15"
         />

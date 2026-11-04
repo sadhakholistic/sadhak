@@ -41,7 +41,7 @@ export function Welcome() {
           <div className="relative aspect-3/4 flex-1 overflow-hidden rounded-lg">
             {/* TODO: swap for Stefi's real photo */}
             <Image
-              src="/images/welcome/1.jpg"
+              src="/images/welcome/welcome1.jpg"
               alt="Retrato cálido de Stefi en su práctica de yoga"
               fill
               sizes="50vw"
@@ -51,7 +51,7 @@ export function Welcome() {
           <div className="relative aspect-3/4 flex-1 overflow-hidden rounded-lg">
             {/* TODO: swap for Stefi's real photo */}
             <Image
-              src="/images/welcome/6.jpg"
+              src="/images/welcome/welcome2.jpg"
               alt="Stefi en un momento de calma durante su práctica"
               fill
               sizes="50vw"
@@ -67,9 +67,8 @@ export function Welcome() {
             className="relative hidden aspect-3/4 overflow-hidden rounded-lg md:block"
             data-reveal
           >
-            {/* TODO: swap for Stefi's real photo */}
             <Image
-              src="/images/welcome/1.jpg"
+              src="/images/welcome/welcome1.jpg"
               alt="Retrato cálido de Stefi en su práctica de yoga"
               fill
               sizes="20vw"
@@ -112,7 +111,7 @@ export function Welcome() {
             <div className="absolute inset-0 overflow-hidden rounded-lg">
               {/* TODO: swap for Stefi's real photo */}
               <Image
-                src="/images/welcome/6.jpg"
+                src="/images/welcome/welcome2.jpg"
                 alt="Stefi en un momento de calma durante su práctica"
                 fill
                 sizes="20vw"

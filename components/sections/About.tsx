@@ -46,7 +46,7 @@ export function About() {
 
         <div data-reveal>
           <h2 className="text-2xl leading-tight font-heading text-heading md:text-3xl">
-            Yoga es volver a casa, a tu cuerpo, a tu respiración, a Dios.
+            YOGA ES UNIÓN
           </h2>
           <p className="mt-5 text-md leading-relaxed text-body">
             En 2016 empecé a practicar Yoga casi sin saber de qué se trataba,

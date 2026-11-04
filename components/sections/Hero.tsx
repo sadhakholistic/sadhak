@@ -141,7 +141,7 @@ export function Hero() {
             className="absolute right-0 top-0 h-[88%] w-[80%] overflow-hidden rounded-xl shadow-lg"
           >
             <Image
-              src="/images/hero/hero.jpg"
+              src="/images/hero/hero3.jpg"
               alt="Práctica de yoga"
               fill
               priority

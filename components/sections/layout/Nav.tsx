@@ -52,9 +52,11 @@ export function Nav() {
           >
             {/* unoptimized: Next's optimizer re-encodes this thin-line/anti-aliased mark as a
                 palette PNG, which Chromium then renders as a solid block instead of honoring
-                the partial alpha. Serving the original bytes avoids that re-encode entirely. */}
+                the partial alpha. Serving the original bytes avoids that re-encode entirely.
+                logo-mark.png is a 180px export of new-logo-transparent.png, pre-sized
+                because unoptimized images are served at full size. */}
             <Image
-              src="/images/logo-terracota.png"
+              src="/images/logo-mark.png"
               alt="Sâdhak.Holistic"
               width={32}
               height={32}
@@ -78,7 +80,10 @@ export function Nav() {
           </div>
 
           <div className="hidden md:block">
-            <a href={toHref('#contacto')} className={buttonClassName('primary', 'sm')}>
+            <a
+              href={toHref('#contacto')}
+              className={buttonClassName('primary', 'sm')}
+            >
               Escribime
             </a>
           </div>
