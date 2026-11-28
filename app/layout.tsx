@@ -20,7 +20,7 @@ const lora = Lora({
 const description =
   'Yoga real, para personas reales que buscan conocerse más y acercarse a Dios a través de esta práctica de autoconocimiento. Clases en vivo, grabadas y personalizadas con Stefi, online desde donde estés.';
 
-const title = 'Sâdhak.Holistic — Yoga, meditación y bienestar integral';
+const title = 'Sâdhak.Holistic | Yoga, meditación y bienestar integral';
 
 // Production URL: set NEXT_PUBLIC_SITE_URL (e.g. https://sadhakholistic.com).
 // On Vercel it falls back to the project's production domain automatically.
