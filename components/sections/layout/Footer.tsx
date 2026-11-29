@@ -72,15 +72,7 @@ export function Footer() {
           >
             Política de Privacidad
           </a>{' '}
-          · Hecho con amor desde la vida real · Diseño y desarrollo por{' '}
-          <a
-            href="https://www.andreamg.dev/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-on-dark transition-colors duration-base"
-          >
-            Andrea
-          </a>
+          · Hecho con amor desde la vida real ·
         </p>
       </div>
     </footer>
